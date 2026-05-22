@@ -1,14 +1,19 @@
 #!/bin/zsh
 
-git checkout main
-git pull
+git checkout main > /dev/null
+git pull > /dev/null
 
-tasks=$(gh issue list --label "AFK" --label "agent" --search "sort:created-asc")
+to_do_task_id=$(
+  gh issue list \
+    --label "AFK" \
+    --label "agent" \
+    --search "sort:created-asc" \
+    --json number \
+    --jq '.[0].number'
+)
 
-echo "tasks: $tasks"
-
-to_do_task_id=$(tasks | head -n1 | cut -f1)
+echo "task id: $to_do_task_id"
 
 task=$(gh issue view $to_do_task_id)
 
-git checkout -b "issue/$to_to_do_task_id"
+git checkout -b "issue/$to_do_task_id"
